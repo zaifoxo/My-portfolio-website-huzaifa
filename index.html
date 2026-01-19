@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huzaifa Khan | Portfolio</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Huzaifa Khan</div>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#cv">CV</a>
+                <a href="#contact">Contact Me</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#video">Video</a>
+
+                <button class="theme-btn" onclick="toggleTheme()">Theme</button>
+            </div>
+        </nav>
+    </header>
+
+    <script>
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+
+        if (pageYOffset >= sectionTop - sectionHeight / 3) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+</script>
+
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="image-wrapper">
+                <img src="/images/profile.jpg" alt="Huzaifa Khan">
+            </div>
+
+            <h1>Huzaifa Khan</h1>
+            <p>I am a Software Engineer — welcome to my portfolio</p>
+        </div>
+    </section>
+
+    <script>
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+    }
+
+    // Navbar shadow on scroll
+    const header = document.querySelector('header');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+</script>
+
+
+    <!-- ================= JS ================= -->
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+    </script>
+
+<!-- ================= ABOUT SECTION ================= -->
+<section class="about" id="about">
+    <div class="about-container">
+
+        <!-- Title -->
+        <h2 class="about-title">
+            <span>About</span> <span class="accent-text">Me</span>
+        </h2>
+
+        <!-- Card -->
+        <div class="about-card">
+
+            <!-- Image -->
+            <div class="about-image">
+                <img src="images/profile.jpg"Huzaifa Khan>
+                <span class="image-glow"></span>
+            </div>
+
+            <!-- Text -->
+            <div class="about-text">
+                <p>
+                    My name is <strong>Huzaifa Khan</strong>, and I am currently pursuing a
+                    <strong>Bachelor’s degree in Software Engineering</strong> at the
+                    <strong>University of Engineering and Technology (UET), Abbottabad Campus</strong>.
+                </p>
+
+                <p>
+                    As a first-semester undergraduate student, I am building a strong foundation
+                    in programming, problem-solving, and core computing concepts.
+                </p>
+
+                <p>
+                    I am motivated, detail-oriented, and continuously working to improve my
+                    technical skills through academic coursework and self-learning.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= EDUCATION SECTION ================= -->
+<section class="education" id="education">
+    <div class="education-container">
+
+        <!-- Title -->
+        <h2 class="education-title">Academic Background</h2>
+
+        <!-- Cards -->
+        <div class="education-cards">
+
+            <div class="edu-card">
+                <div class="edu-image">
+                    <img src="images/beconhouse.png" alt="Beaconhouse School Logo">
+                </div>
+                <h3>Primary Schooling</h3>
+                <p>
+                    I completed my early schooling up to grade three at
+                    Beaconhouse School, where I built a strong foundation
+                    in academics and essential skills.
+                </p>
+            </div>
+
+            <div class="edu-card">
+                <div class="edu-image">
+                    <img src="images/pms.png" alt="Peshawar Model School Logo">
+                </div>
+                <h3>Secondary Schooling</h3>
+                <p>
+                    I completed my secondary schooling at Peshawar Model School,
+                    Mardan Campus. I scored 515 marks in grade 9 and 1040 marks
+                    in grade 10.
+                </p>
+            </div>
+
+            <div class="edu-card">
+                <div class="edu-image">
+                    <img src="images/pmdc.png" alt="PMDC College Logo">
+                </div>
+                <h3>College Education</h3>
+                <p>
+                    I completed my college education at PMDC, Mardan Campus.
+                    I scored 540 marks in first year and 1005 marks in second year.
+                </p>
+            </div>
+
+            <div class="edu-card">
+                <div class="edu-image">
+                    <img src="images/uet-02.png" alt="UET Abbottabad Logo">
+                </div>
+                <h3>University Education</h3>
+                <p>
+                    I am currently pursuing a Bachelor's degree in Software
+                    Engineering at UET Abbottabad Campus, admitted on open merit
+                    with 83 marks in ETEA.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+        <!-- Table -->
+        <div class="education-table-wrapper">
+            <input type="text" id="searchInput" placeholder="Filter by Institution..." onkeyup="filterTable()">
+
+            <table id="educationTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Level</th>
+                        <th onclick="sortTable(1)">Institution</th>
+                        <th onclick="sortTable(2)">Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Primary</td>
+                        <td>Beaconhouse School</td>
+                        <td>Up to Grade 3</td>
+                    </tr>
+                    <tr>
+                        <td>Secondary</td>
+                        <td>Peshawar Model School, Mardan</td>
+                        <td>515 (Grade 9), 1040 (Grade 10)</td>
+                    </tr>
+                    <tr>
+                        <td>College</td>
+                        <td>PMDC, Mardan</td>
+                        <td>540 (1st Year), 1005 (2nd Year)</td>
+                    </tr>
+                    <tr>
+                        <td>University</td>
+                        <td>UET Abbottabad Campus</td>
+                        <td>BS Software Engineering, ETEA 83</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+<script>
+function toggleEdu(card) {
+    card.classList.toggle('active');
+}
+
+// Sorting
+function sortTable(col) {
+    const table = document.getElementById("educationTable");
+    let switching = true;
+    let dir = "asc";
+
+    while (switching) {
+        switching = false;
+        const rows = table.rows;
+
+        for (let i = 1; i < rows.length - 1; i++) {
+            let shouldSwitch = false;
+            let x = rows[i].getElementsByTagName("TD")[col];
+            let y = rows[i + 1].getElementsByTagName("TD")[col];
+
+            if (dir === "asc" && x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                shouldSwitch = true;
+            }
+            if (dir === "desc" && x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                shouldSwitch = true;
+            }
+
+            if (shouldSwitch) {
+                rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                switching = true;
+            }
+        }
+
+        if (!switching && dir === "asc") {
+            dir = "desc";
+            switching = true;
+        }
+    }
+}
+
+// Filtering
+function filterTable() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("#educationTable tbody tr");
+
+    rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+    });
+}
+</script>
+
+<!-- ================= CV SECTION ================= -->
+<section class="cv" id="cv">
+    <div class="cv-container">
+
+        <!-- Title -->
+        <h2 class="cv-title">Interactive CV</h2>
+
+        <!-- CV Link / Button -->
+        <div class="cv-link-wrapper">
+            <button class="cv-btn" onclick="openCV()">View My CV</button>
+        </div>
+
+        <!-- Embedded CV Viewer -->
+        <div class="cv-viewer-wrapper" id="cvViewer" style="display:none;">
+            <iframe id="cvIframe" src="" frameborder="0"></iframe>
+            <button class="close-cv" onclick="closeCV()">Close</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+/* ===== PLACE YOUR PDF LINK HERE ===== */
+const cvLink = "images/cv.pdf"; // <-- Replace with your PDF file path
+
+function openCV() {
+    const cvViewer = document.getElementById("cvViewer");
+    const cvIframe = document.getElementById("cvIframe");
+
+    // Reload the PDF to ensure it displays
+    cvIframe.src = "images/cv.pdf";
+    cvIframe.src = cvLink;
+
+    cvViewer.style.display = "block";
+}
+
+function closeCV() {
+    const cvViewer = document.getElementById("cvViewer");
+    const cvIframe = document.getElementById("cvIframe");
+
+    cvViewer.style.display = "none";
+    cvIframe.src = "images/cv.pdf"; // unload PDF
+}
+</script>
+
+
+<!-- ================= CONTACT SECTION ================= -->
+<section class="contact" id="contact">
+    <div class="contact-container">
+
+        <!-- Title -->
+        <h2 class="contact-title">Contact</h2>
+        <p class="contact-subtitle">You can contact me by following:</p>
+
+        <!-- Cards -->
+        <div class="contact-cards">
+
+            <!-- Phone Card -->
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3>Phone</h3>
+                <p>0333-9785729</p>
+            </div>
+
+            <!-- Email Card -->
+            <div class="contact-card" onclick="toggleEmailForm()">
+                <div class="contact-icon">✉️</div>
+                <h3>Email</h3>
+                <p>1khahuzaifa@gmail.com</p>
+            </div>
+
+        </div>
+
+        <!-- Embedded Form -->
+        <div class="contact-form-wrapper" id="contactForm" style="display:none;">
+            <form id="contactForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+</form>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+<script>
+(function () {
+    emailjs.init("3bS9osZQ2Sd1yqisl"); // 👈 paste your public key here
+})();
+</script>
+
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm(
+        "service_fauawsv",   // 👈 service ID
+        "template_3dyd00u",  // 👈 template ID
+        this
+    ).then(() => {
+        alert("Message sent successfully!");
+        this.reset();
+    }, (error) => {
+        alert("Failed to send message. Please try again.");
+        console.log(error);
+    });
+});
+</script>
+
+
+<script>
+function toggleEmailForm() {
+    const form = document.getElementById("contactForm");
+    form.style.display = form.style.display === "none" ? "block" : "none";
+}
+</script>
+
+<!-- ================= GALLERY SECTION ================= -->
+<section class="gallery" id="gallery">
+    <div class="gallery-container">
+
+        <!-- Title -->
+        <h2 class="gallery-title">Gallery</h2>
+
+        <!-- Grid -->
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="images/gal1.jpeg" alt="Gallery Image 1">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gal2.jpeg" alt="Gallery Image 2">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gal3.jpeg" alt="Gallery Image 3">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gal4.jpeg" alt="Gallery Image 4">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gal6.jpeg" alt="Gallery Image 5">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gal5.jpeg" alt="Gallery Image 6">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gal7.jpeg" alt="Gallery Image 7">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gal8.jpeg" alt="Gallery Image 8">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= VIDEO SECTION ================= -->
+<section class="video-section" id="video">
+    <div class="video-container">
+
+        <!-- Title -->
+        <h2 class="video-title">Website Video</h2>
+
+        <!-- Video Wrapper -->
+        <div class="video-wrapper">
+            <!-- Replace src with your video file -->
+            <video controls>
+                <source src="images/Recording .mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+    </div>
+</section>
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left -->
+        <div class="footer-left">
+            <h3>Huzaifa Khan</h3>
+            <p>Software Engineering Student · Portfolio</p>
+        </div>
+
+        <!-- Center Links -->
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#video">Video</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <!-- Right -->
+        <div class="footer-right">
+            <p>© 2026 Huzaifa Khan</p>
+            <p>All rights reserved.</p>
+        </div>
+
+    </div>
+</footer>
+
+
+
+
+
+</body>
+</html>
